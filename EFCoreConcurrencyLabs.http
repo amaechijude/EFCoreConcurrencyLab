@@ -1,0 +1,41 @@
+@EFCoreConcurrencyLabs_HostAddress = http://localhost:5271
+
+### Fail: Task.WhenAll (Single DbContext)
+GET {{EFCoreConcurrencyLabs_HostAddress}}/demo/fail/whenall
+Accept: application/json
+
+###
+
+### Fail: Parallel.ForEachAsync (Single DbContext)
+GET {{EFCoreConcurrencyLabs_HostAddress}}/demo/fail/parallelforeach
+Accept: application/json
+
+###
+
+### Fix: Task.WhenAll (IDbContextFactory)
+GET {{EFCoreConcurrencyLabs_HostAddress}}/demo/fix/whenall
+Accept: application/json
+
+###
+
+### Fix: Parallel.ForEachAsync (IDbContextFactory)
+GET {{EFCoreConcurrencyLabs_HostAddress}}/demo/fix/parallelforeach
+Accept: application/json
+
+###
+
+### Seed Products
+POST {{EFCoreConcurrencyLabs_HostAddress}}/demo/seed
+Accept: application/json
+
+###
+
+### Fail: Summary Service (Direct DbContext)
+GET {{EFCoreConcurrencyLabs_HostAddress}}/demo/summary/direct
+Accept: application/json
+
+###
+
+### Success: Summary Service (IDbContextFactory)
+GET {{EFCoreConcurrencyLabs_HostAddress}}/demo/summary/factory
+Accept: application/json
